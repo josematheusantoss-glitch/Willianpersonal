@@ -28,10 +28,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav a:last-child{background:var(--lime);color:var(--dark);margin-left:10px}
 .menu-btn{display:none}
 
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;min-height:calc(100svh - 74px);max-height:820px;padding-block:40px}
 .eyebrow,.kicker{display:flex;align-items:center;gap:12px;color:var(--lime);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .eyebrow:before,.kicker:before{content:'';width:28px;height:2px;background:currentColor;flex:none}
-h1{font-size:clamp(60px,8.2vw,118px);line-height:1.02;text-transform:uppercase;margin:24px 0}
+h1{font-size:clamp(58px,min(7.6vw,12.5svh),122px);line-height:1.02;text-transform:uppercase;margin:22px 0}
 h1 em{font-style:normal;color:var(--lime)}
 .lead{max-width:480px;font-size:18px;color:#c5ccc1}.lead-name{color:var(--ink)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -39,11 +38,21 @@ h1 em{font-style:normal;color:var(--lime)}
 .button:hover{transform:translateY(-2px)}
 .button-primary{background:var(--lime);color:var(--dark)}
 .button-secondary{border:1px solid #ffffff45}.button-secondary:hover{border-color:var(--lime)}
-.hero-image{position:relative;height:100%;min-height:560px;border-radius:28px;overflow:hidden;isolation:isolate}
-.hero-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-image:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b0d0bcc,transparent 34%)}
-.image-label{position:absolute;z-index:1;left:22px;bottom:22px;padding:10px 16px;border-radius:999px;background:#0b0d0bb3;border:1px solid #ffffff2e;backdrop-filter:blur(8px);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-
+/* hero: foto no centro, textos ao redor */
+.hero{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"title photo lead" "title photo actions" "title photo facts";grid-template-rows:1fr auto 1fr;align-items:center;gap:28px 40px;padding:28px 40px 56px;background:linear-gradient(180deg,var(--bg) 52%,#14220c 80%,#2b4c10)}
+.hero-inner,.hero-copy{display:contents}
+.hero-copy .eyebrow{display:none}
+.hero h1{grid-area:title;justify-self:end;margin:0;text-align:right;white-space:nowrap;font-size:clamp(40px,4.6vw,66px)}
+.hero-image{grid-area:photo;position:relative;height:min(calc(100svh - 160px),720px);aspect-ratio:3/4;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px #0009}
+.hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero .lead{grid-area:lead;align-self:end;max-width:320px;margin:0}
+.hero .actions{grid-area:actions;flex-direction:column;align-items:flex-start;margin:0}
+.hero .hero-facts{grid-area:facts;align-self:start;flex-direction:column;max-width:320px;margin:0}
+#planos{max-width:none;padding-inline:max(32px,calc((100% - 1176px)/2));background:linear-gradient(180deg,#14220c,var(--bg) 460px)}@media(max-width:860px){#planos{padding-inline:20px}}
+.hero-facts{display:flex;flex-wrap:wrap;margin:28px 0 0;padding-top:20px;border-top:1px solid #ffffff24;gap:18px 40px}
+.hero-facts dt{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.hero-facts dd{margin:6px 0 0;font:400 24px/1.2 var(--display);text-transform:uppercase}
+.floating-whatsapp{transition:opacity .2s,visibility .2s}.floating-whatsapp.is-hidden{opacity:0;visibility:hidden}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .band{overflow:hidden;white-space:nowrap}
 .band-track{display:flex;width:max-content;animation:band 45s linear infinite}
@@ -156,10 +165,6 @@ h2{font-size:clamp(40px,5.2vw,70px);line-height:1.08;text-transform:uppercase;ma
 .menu-dots{width:20px;height:20px;fill:currentColor}
 .nav{position:absolute;top:calc(100% + 8px);left:20px;right:20px;display:grid;gap:4px;padding:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 20px 40px #000c;visibility:hidden;opacity:0;translate:0 -8px;transition:.2s}
 .nav.open{visibility:visible;opacity:1;translate:0 0}.nav a{border-radius:12px;padding:13px 16px}.nav a:last-child{margin:0;text-align:center}
-.hero{grid-template-columns:1fr;gap:28px;min-height:0;max-height:none;padding-block:16px 56px}
-.hero-image{order:-1;min-height:0;height:clamp(360px,56svh,520px)}.hero-image img{object-position:center 24%}
-.hero-copy .eyebrow{display:none}h1{margin-top:0;font-size:clamp(54px,15vw,92px)}
-.actions .button{flex:1 1 220px}
 .stripe ul{justify-content:center;font-size:16px;text-align:center}
 .section{padding-block:76px}
 .section-head{display:block;margin-bottom:32px}.section-intro{margin-top:18px}
@@ -175,6 +180,15 @@ h2{font-size:clamp(40px,5.2vw,70px);line-height:1.08;text-transform:uppercase;ma
 .plan-benefits{padding:24px}.plan-benefits ul{grid-template-columns:1fr}
 .contact-link{width:100%;justify-content:center}
 }
+@media(max-width:1040px){
+.hero{display:flex;flex-direction:column;gap:0;padding:0 0 52px;background:linear-gradient(180deg,var(--bg) 70%,#14220c 86%,#2b4c10)}
+.hero-image{width:100%;max-width:560px;height:auto;border-radius:0;box-shadow:none}
+.hero-image:after{content:'';position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--bg))}
+.hero h1{position:relative;align-self:stretch;margin-top:-22px;padding:0 20px;text-align:center;white-space:normal;font-size:clamp(34px,10.4vw,64px)}
+.hero .actions{flex-direction:row;flex-wrap:nowrap;align-self:stretch;gap:8px;margin:20px 20px 0}.hero .actions .button{flex:1;padding:0 8px;font-size:13px}
+.hero .lead{max-width:520px;margin:24px 20px 0;text-align:center;font-size:16px}
+.hero .hero-facts{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:none;margin:24px 20px 0;text-align:center}
+}
 @media(prefers-reduced-motion:reduce){.band-track{animation:none;width:100%;justify-content:center}.band-track div:last-child,.band-track span:nth-child(n+3),.hours span:nth-child(n+2),.testimonial-print.is-copy,.testimonial-controls{display:none}.band-track span{font-size:14px}html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
@@ -185,7 +199,7 @@ h2{font-size:clamp(40px,5.2vw,70px);line-height:1.08;text-transform:uppercase;ma
     <nav class="nav" id="main-nav" aria-label="Navegação principal"><a href="#planos">Planos</a><a href="#resultados">Evoluções</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contatos</a></nav>
   </header></div>
   <main>
-     <section class="hero wrap" id="inicio"><div class="hero-copy"><div class="eyebrow">Willian Oliveira - Personal Trainer</div><h1>Seu treino.<br><em>Seu ritmo.</em><br>Sua evolução.</h1><p class="lead">Sou <strong class="lead-name">Willian Oliveira</strong> e quero ajudar você a encontrar um jeito de treinar que faça sentido para a sua rotina. Acompanho você no presencial ou na consultoria online.</p><div class="actions"><a class="button button-primary" href="#planos">Conheça meus planos <span>↗</span></a><a class="button button-secondary" href="https://wa.me/5582987284340?text=Ol%C3%A1%2C%20Willian%21%20Quero%20dar%20o%20primeiro%20passo%20na%20minha%20jornada%20de%20treino.%20Pode%20me%20contar%20como%20funciona%20seu%20acompanhamento%3F" target="_blank" rel="noopener noreferrer">Fale comigo</a></div></div><div class="hero-image"><img src="assets/willian-oliveira.jpeg" width="960" height="1280" alt="Willian Oliveira em uma academia" fetchpriority="high" decoding="async"><span class="image-label">Willian Oliveira - Personal Trainer</span></div></section>
+     <section class="hero" id="inicio"><div class="hero-image"><img src="assets/willian-oliveira.jpeg" width="960" height="1280" alt="Willian Oliveira em uma academia" fetchpriority="high" decoding="async"></div><div class="hero-inner wrap"><div class="hero-copy"><div class="eyebrow">Willian Oliveira - Personal Trainer</div><h1>Seu treino.<br><em>Seu ritmo.</em><br>Sua evolução.</h1><p class="lead">Sou <strong class="lead-name">Willian Oliveira</strong> e quero ajudar você a encontrar um jeito de treinar que faça sentido para a sua rotina. Acompanho você no presencial ou na consultoria online.</p><div class="actions"><a class="button button-primary" href="https://wa.me/5582987284340?text=Ol%C3%A1%2C%20Willian%21%20Quero%20dar%20o%20primeiro%20passo%20na%20minha%20jornada%20de%20treino.%20Pode%20me%20contar%20como%20funciona%20seu%20acompanhamento%3F" target="_blank" rel="noopener noreferrer">Fale comigo <span>↗</span></a><a class="button button-secondary" href="#planos">Conheça meus planos</a></div><dl class="hero-facts"><div><dt>A partir de</dt><dd>R$ 150</dd></div><div><dt>Meus formatos</dt><dd>Presencial e online</dd></div><div><dt>Em todo plano</dt><dd>Avaliação física</dd></div></dl></div></div></section>
     <div class="band stripe"><p class="sr-only">Personal presencial. Consultoria online.</p><div class="band-track" aria-hidden="true"><div><span>Personal presencial</span><span>Consultoria online</span><span>Personal presencial</span><span>Consultoria online</span><span>Personal presencial</span><span>Consultoria online</span><span>Personal presencial</span><span>Consultoria online</span></div><div><span>Personal presencial</span><span>Consultoria online</span><span>Personal presencial</span><span>Consultoria online</span><span>Personal presencial</span><span>Consultoria online</span><span>Personal presencial</span><span>Consultoria online</span></div></div></div><div class="band hours"><p class="sr-only">Segunda a sexta, das 5h às 22h.</p><div class="band-track" aria-hidden="true"><div><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span></div><div><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span><span>Segunda a sexta, das 5h às 22h</span></div></div></div>
 
 
@@ -212,5 +226,6 @@ list.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse')d
 list.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)>6)moved=true;if(moved)list.scrollLeft=drag.start-d});
 const release=()=>{drag=null;if(hold===Infinity)hold=performance.now()+2500};addEventListener('pointerup',release);addEventListener('pointercancel',release);list.addEventListener('touchend',release);list.addEventListener('dragstart',e=>e.preventDefault());
 function tick(now){const dt=Math.min(now-last,50);last=now;if(!still.matches&&cards.length>6){const half=cards[6].offsetLeft-cards[0].offsetLeft;if(Math.abs(list.scrollLeft-pos)>2)pos=list.scrollLeft;if(!paused&&!hover&&!drag&&!box.open&&now>hold&&!list.querySelector(':focus-visible'))pos+=dt*.04;if(pos>=half){pos-=half;if(drag)drag.start-=half}list.scrollLeft=pos}requestAnimationFrame(tick)}requestAnimationFrame(tick);})();</script>
+<script>(()=>{const f=document.querySelector('.floating-whatsapp'),a=document.querySelector('.hero .actions');if('IntersectionObserver' in window)new IntersectionObserver(([e])=>f.classList.toggle('is-hidden',e.isIntersecting||e.boundingClientRect.top>0),{rootMargin:'-75px 0px 0px 0px'}).observe(a);})();</script>
 </body>
 </html>
